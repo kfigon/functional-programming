@@ -42,3 +42,24 @@
 (print (d1p1 (parse-p1 (read-file "resources/aoc_d1_20.txt"))))
 (print (d2p1 (parse-d2-p1 (read-file "resources/aoc_d2_20.txt"))))
 
+(defun coord (x y data) (char (nth y data) x))
+(defun sizes (data) (values (length (first data)) (length data)))
+
+(defun is-tree-p (c) (eql #\# c))
+
+(defun d3-p1-traverse (right down data)
+    (multiple-value-bind (x-size y-size) (sizes data)
+    (loop 
+        for y from 0 below y-size by down
+        for x from 0 by right
+        for x-wrapped = (mod x x-size)
+        count (is-tree-p (coord x-wrapped y data)))))
+
+(defun d3-p2-trav (data)
+  (let* ((pairs (list '(1 1) '(3 1) '(5 1) '(7 1) '(1 2)))
+        (vals (loop for pair in pairs collect (d3-p1-traverse (first pair) (second pair) data))))
+    (reduce #'* vals :initial-value 1)))
+
+(let ((data (read-file "resources/aoc_d3_20.txt")))
+    (format t "~%d3p1: ~a~%" (d3-p1-traverse 3 1 data))
+    (format t "d3p2: ~a~%" (d3-p2-trav data))); 736527114
