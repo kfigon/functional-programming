@@ -15,6 +15,8 @@ in repl, we can use function to refresh definitions
 ```
 
 # todos
+* [ ] lists
+* [ ] reduce, strings
 * [ ] macros
 * [ ] conditions
 * [ ] html library

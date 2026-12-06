@@ -63,3 +63,51 @@
 (let ((data (read-file "resources/aoc_d3_20.txt")))
     (format t "~%d3p1: ~a~%" (d3-p1-traverse 3 1 data))
     (format t "d3p2: ~a~%" (d3-p2-trav data))); 736527114
+
+
+(defun init-str-hash () (make-hash-table :test #'equal))
+(defparameter *required-fields* (init-str-hash))
+
+(defun set-prop (key)
+    (setf (gethash key *required-fields*) t))
+
+(defun has-prop-p (key)
+    (multiple-value-bind (v ok) (gethash key *required-fields*)
+        ok))
+
+(loop for k in '("byr" "iyr" "eyr" "hgt" "hcl" "ecl" "pid" "cid")
+    do (set-prop k))
+
+(defun init-vec () (make-array 0 :adjustable t :fill-pointer 0))
+; parse with reduce, (acc, line). Acc can be a list! (group, out)
+; (defun parse-d4 (data)
+;     (let ((vals init-str-hash)
+;           (out (init-vec)))
+;         out))
+
+; '("foo" "bar" "" "asdf" "asd" "" "xax")
+(defun acc-fn (acc v)
+    (let ((pending (first acc))
+          (out (second acc)))
+        (if (equal "" v)
+            (progn 
+                (push pending out)
+                (setf pending nil))
+            (push v pending))   
+    (setf (first acc) pending
+          (second acc) out)
+    acc))
+; I want (("foo" "bar") ("asdf" "asd") ("xax"))
+(reduce #'acc-fn '("foo" "bar" "" "asdf" "asd" "" "xax") :initial-value '(nil nil))
+
+; better
+(loop with result = nil
+      with current = nil
+      for v in '("foo" "bar" "" "asdf" "asd" "" "xax")
+      do (if (equal v "")
+             (progn
+               (push current result)
+               (setf current nil))
+             (push v current))
+      finally (when current (push current result))
+              (return result))
