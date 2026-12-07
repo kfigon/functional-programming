@@ -31,6 +31,14 @@
         (hash-table (format nil "d~{~a~}e" (process-hash-map val)))
         (t (error "invalid type ~a: ~a" (type-of val) val))))
 
+
+(defun chop-left-right (str) (subseq str 1 (- (length str) 1)))
+
+; read from this till predicate lambda
+(defun read-until (seq pred) seq)
+
+(defun decode-int (str))
+
 (let ((m (make-hash-table :test #'equal))
      (expected "d4:name2:hi3:numi3e4:listl3:foo3:bari123eee"))
    (setf (gethash "name" m) "hi") 
