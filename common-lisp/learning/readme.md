@@ -15,6 +15,7 @@ in repl, we can use function to refresh definitions
 ```
 
 # todos
+* [ ] bencode ser/deser
 * [ ] lists
 * [ ] reduce, strings
 * [ ] macros

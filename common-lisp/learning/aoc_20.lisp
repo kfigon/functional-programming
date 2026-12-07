@@ -85,21 +85,6 @@
 ;           (out (init-vec)))
 ;         out))
 
-; '("foo" "bar" "" "asdf" "asd" "" "xax")
-(defun acc-fn (acc v)
-    (let ((pending (first acc))
-          (out (second acc)))
-        (if (equal "" v)
-            (progn 
-                (push pending out)
-                (setf pending nil))
-            (push v pending))   
-    (setf (first acc) pending
-          (second acc) out)
-    acc))
-; I want (("foo" "bar") ("asdf" "asd") ("xax"))
-(reduce #'acc-fn '("foo" "bar" "" "asdf" "asd" "" "xax") :initial-value '(nil nil))
-
 ; better
 (loop with result = nil
       with current = nil
