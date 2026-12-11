@@ -15,6 +15,9 @@ in repl, we can use function to refresh definitions
 ```
 
 # todos
+* [x] loop
+    * [x] https://gigamonkeys.com/book/loop-for-black-belts
+    * [x] https://www.youtube.com/watch?v=i4tmF_1nZng
 * [ ] bencode ser/deser
 * [ ] lists
 * [ ] reduce, strings
