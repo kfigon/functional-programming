@@ -34,8 +34,11 @@
 
 (defun chop-left-right (str) (subseq str 1 (- (length str) 1)))
 
-; read from this till predicate lambda
-(defun read-until (seq pred) seq)
+(defun read-until (seq pred) 
+  "read until predicate, return chars with numbers and rest"
+    (loop for i below (length seq)
+        while (funcall pred (char seq i))
+        finally (return (values (subseq seq 0 i) (subseq seq i (length seq))))))
 
 (defun decode-int (str))
 
